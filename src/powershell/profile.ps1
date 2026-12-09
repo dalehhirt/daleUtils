@@ -36,7 +36,7 @@ function log() {
 }
 
 function log-error() {
-  [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '', Justification='Log error is more accurate')]
+  [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '', Justification = 'Log error is more accurate')]
   param()
 
   $callerFunctionName = Get-CallerFunctionName
@@ -44,7 +44,7 @@ function log-error() {
 }
 
 function log-verbose() {
-  [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '', Justification='Log verbose is more accurate')]
+  [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '', Justification = 'Log verbose is more accurate')]
   param()
 
   $callerFunctionName = Get-CallerFunctionName
@@ -54,10 +54,10 @@ function log-verbose() {
 Initialize-Logging
 
 function addto-Env () {
-   param($path)
-   $paths = $env:path -split ";"
+  param($path)
+  $paths = $env:path -split ";"
 
-   if (!(Test-Path $path)) {
+  if (!(Test-Path $path)) {
     log "$Path does not exist.  Not adding to `$env:path."
     return
   }
@@ -78,11 +78,12 @@ function foreach-directory() {
   $ForeachDirectoryStackName = (New-Guid).ToString()
   Get-ChildItem -path . -Directory | ForEach-Object {
     try {
-        # Code that might throw an error
-        Push-Location -Path $_ -StackName $ForeachDirectoryStackName
-        log "In " $_.FullName
-        &$scriptBlock
-    } finally {
+      # Code that might throw an error
+      Push-Location -Path $_ -StackName $ForeachDirectoryStackName
+      log "In " $_.FullName
+      &$scriptBlock
+    }
+    finally {
       Pop-Location -StackName $ForeachDirectoryStackName
     }
   }
@@ -91,7 +92,7 @@ function foreach-directory() {
 function Create-terraform() {
   param($moduleName = "")
 
-  if("" -ne $moduleName) {
+  if ("" -ne $moduleName) {
     mkdir $moduleName
     Push-Location $moduleName
   }
@@ -152,7 +153,7 @@ output "name" {
 
 "@ | Out-File -FilePath .\outputs.tf -Force
 
-  if("" -ne $moduleName) {
+  if ("" -ne $moduleName) {
     Pop-Location
   }
 }
@@ -161,12 +162,12 @@ function Format-Terraform {
   [CmdletBinding()]
   param (
     # Specifies a path to one or more locations.
-    [Parameter(Mandatory=$true,
-               Position=0,
-               ParameterSetName="Path",
-               ValueFromPipeline=$true,
-               ValueFromPipelineByPropertyName=$true,
-               HelpMessage="Path to one or more locations.")]
+    [Parameter(Mandatory = $true,
+      Position = 0,
+      ParameterSetName = "Path",
+      ValueFromPipeline = $true,
+      ValueFromPipelineByPropertyName = $true,
+      HelpMessage = "Path to one or more locations.")]
     [Alias("PSPath")]
     [ValidateNotNullOrEmpty()]
     [string[]]
@@ -180,7 +181,7 @@ function Format-Terraform {
   process {
     foreach ($currentPath in $Path) {
       <# $currentPath is the current item #>
-      if(!(Test-Path $currentPath)) {
+      if (!(Test-Path $currentPath)) {
         Write-Error "$CurrentPath does not exist!"
         return
       }
@@ -250,7 +251,7 @@ function Loop-Command {
 }
 
 function Using-Object() {
-    <#
+  <#
     .DESCRIPTION
     Allows for disposal of objects
     .EXAMPLE
@@ -258,33 +259,33 @@ function Using-Object() {
       $sw.WriteLine('some text')
     }
     #>
-    [CmdletBinding()]
-    param (
-        [Parameter(Mandatory = $true)]
-        [AllowEmptyString()]
-        [AllowEmptyCollection()]
-        [AllowNull()]
-        [Object]
-        $InputObject,
-        [Parameter(Mandatory = $true)]
-        [scriptblock]
-        $ScriptBlock
-    )
+  [CmdletBinding()]
+  param (
+    [Parameter(Mandatory = $true)]
+    [AllowEmptyString()]
+    [AllowEmptyCollection()]
+    [AllowNull()]
+    [Object]
+    $InputObject,
+    [Parameter(Mandatory = $true)]
+    [scriptblock]
+    $ScriptBlock
+  )
 
-    try {
-        . $ScriptBlock
+  try {
+    . $ScriptBlock
+  }
+  finally {
+    if ($null -ne $InputObject -and $InputObject -is [System.IDisposable]) {
+      $InputObject.Dispose()
     }
-    finally {
-        if ($null -ne $InputObject -and $InputObject -is [System.IDisposable]) {
-            $InputObject.Dispose()
-        }
-    }
+  }
 }
 
 function pd() {
-  if($args.Count) {
+  if ($args.Count) {
     $location = $args[0]
-    if(Test-Path $location -ErrorAction SilentlyContinue){
+    if (Test-Path $location -ErrorAction SilentlyContinue) {
       Push-Location $location
     }
     else {
@@ -307,29 +308,29 @@ function New-TabsForDirectory() {
 
 function prompt {
 
-    $host.ui.RawUI.WindowTitle = "Current Folder: $pwd"
-    $CmdPromptUser = [Security.Principal.WindowsIdentity]::GetCurrent();
-    $IsAdmin = (New-Object Security.Principal.WindowsPrincipal ([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltinRole]::Administrator)
+  $host.ui.RawUI.WindowTitle = "Current Folder: $pwd"
+  $CmdPromptUser = [Security.Principal.WindowsIdentity]::GetCurrent();
+  $IsAdmin = (New-Object Security.Principal.WindowsPrincipal ([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltinRole]::Administrator)
 
-    Write-Host ""
-    Write-Host "`u{1F9D9} $($CmdPromptUser.Name.split("\")[1]) " -ForegroundColor Green -NoNewline
-    Write-host ($(if ($IsAdmin) { '(as admin) ' } else { '' })) -ForegroundColor Red -NoNewLine
-    Write-Host "on `u{1F4BB}" $env:COMPUTERNAME"."$env:USERDNSDOMAIN
+  Write-Host ""
+  Write-Host "`u{1F9D9} $($CmdPromptUser.Name.split("\")[1]) " -ForegroundColor Green -NoNewline
+  Write-host ($(if ($IsAdmin) { '(as admin) ' } else { '' })) -ForegroundColor Red -NoNewLine
+  Write-Host "on `u{1F4BB}" $env:COMPUTERNAME"."$env:USERDNSDOMAIN
 
-    Write-Host "`u{1F4C1} $pwd"  -ForegroundColor Yellow 
+  Write-Host "`u{1F4C1} $pwd"  -ForegroundColor Yellow 
     
-    $defaultPrompt = " `u{25B6}"
-    $now = "$([DateTime]::now.ToString("yyyy-MM-dd HH:mm:ss"))"
+  $defaultPrompt = " `u{25B6}"
+  $now = "$([DateTime]::now.ToString("yyyy-MM-dd HH:mm:ss"))"
 
-    $GitPromptSettings.DefaultPromptPath = ''
-    $GitPromptSettings.DefaultPromptPrefix.Text = $now
-    $GitPromptSettings.DefaultPromptSuffix = $defaultPrompt
-    $GitPromptSettings.DefaultPromptPrefix.ForegroundColor = [ConsoleColor]::Magenta
+  $GitPromptSettings.DefaultPromptPath = ''
+  $GitPromptSettings.DefaultPromptPrefix.Text = $now
+  $GitPromptSettings.DefaultPromptSuffix = $defaultPrompt
+  $GitPromptSettings.DefaultPromptPrefix.ForegroundColor = [ConsoleColor]::Magenta
     
-    # Have posh-git display its default prompt
-    $prompt = & $GitPromptScriptBlock
-    if ($prompt) { return "$prompt " }
-    else { return "$now $defaultPrompt "}
+  # Have posh-git display its default prompt
+  $prompt = & $GitPromptScriptBlock
+  if ($prompt) { return "$prompt " }
+  else { return "$now $defaultPrompt " }
 }
 
 #-------------------------
@@ -361,7 +362,7 @@ if ($null -ne (get-module -Name Posh-Git -ListAvailable -ErrorAction SilentlyCon
 }
 
 # We do this because portable git might be redirected to the wrong .gitconfig
-if($env:HOME -ne $env:USERPROFILE) {
+if ($env:HOME -ne $env:USERPROFILE) {
   log "Resetting `$env:HOME from $($env:home) to $($env:USERPROFILE)"
   $env:HOME = $env:USERPROFILE
 }
