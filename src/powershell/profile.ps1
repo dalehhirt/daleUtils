@@ -208,7 +208,7 @@ function Format-Terraform {
   }
 }
 
-function Loop-Command {
+function Invoke-LoopCommand {
   [CmdletBinding()]
   param (
     $scriptBlock,
