@@ -337,14 +337,23 @@ function prompt {
 #-------------------------
 log "Loading $PSCommandPath"
 
-# Make sure we can find git cmd just in case
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\acli"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\atlassian"
 addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\azcli\bin"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\terraform"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\bicep"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\git\cmd"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\gitextensions"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\github\bin"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\go\bin"
 addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\Graphviz\bin"
-addto-env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\sysinternals"
-addto-env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\go\bin"
-addto-env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\github\bin"
-addto-env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\git\cmd"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\gzip"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\node"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\python"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\ripgrep"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\sqlcmd"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\sysinternals"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\terraform"
+addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\windirstat"
 
 if ($null -ne (get-module -Name Posh-Git -ListAvailable -ErrorAction SilentlyContinue)) {
   log "Loading posh-git"
