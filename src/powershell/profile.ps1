@@ -53,7 +53,7 @@ function log-verbose() {
 
 Initialize-Logging
 
-function addto-Env () {
+function Add-EnvPath () {
   param($path)
   $paths = $env:path -split ";"
 
@@ -74,6 +74,7 @@ function addto-Env () {
 
 # Each instance of Powershell gets its own stack name
 function foreach-directory() {
+  [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '', Justification = 'Foreach-directory is more accurate than using an approved verb')]
   param ($scriptBlock)
   $ForeachDirectoryStackName = (New-Guid).ToString()
   Get-ChildItem -path . -Directory | ForEach-Object {
@@ -90,6 +91,7 @@ function foreach-directory() {
 }
 
 function Create-terraform() {
+  [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '', Justification = 'Create-terraform is retained for compatibility')]
   param($moduleName = "")
 
   if ("" -ne $moduleName) {
@@ -260,6 +262,7 @@ function Using-Object() {
     }
     #>
   [CmdletBinding()]
+  [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '', Justification = 'Using statement for disposable objects')]
   param (
     [Parameter(Mandatory = $true)]
     [AllowEmptyString()]
@@ -338,23 +341,23 @@ function prompt {
 #-------------------------
 log "Loading $PSCommandPath"
 
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\acli"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\atlassian"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\azcli\bin"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\bicep"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\git\cmd"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\gitextensions"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\github\bin"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\go\bin"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\Graphviz\bin"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\gzip"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\node"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\python"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\ripgrep"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\sqlcmd"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\sysinternals"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\terraform"
-addto-Env "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\windirstat"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\acli"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\atlassian"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\azcli\bin"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\bicep"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\git\cmd"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\gitextensions"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\github\bin"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\go\bin"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\Graphviz\bin"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\gzip"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\node"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\python"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\ripgrep"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\sqlcmd"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\sysinternals"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\terraform"
+Add-EnvPath "$($env:USERPROFILE)\OneDrive - Mavis Tire\Documents\tools\windirstat"
 
 if ($null -ne (get-module -Name Posh-Git -ListAvailable -ErrorAction SilentlyContinue)) {
   log "Loading posh-git"
