@@ -34,7 +34,7 @@ param(
 begin {
   $start = get-date
 
-  $script:_ScriptName = 'ElevateMe'
+  $script:_ScriptName = 'elevate-me'
 
   # ------------------------------
   # Leave this section alone
