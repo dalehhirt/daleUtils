@@ -33,8 +33,8 @@ param(
 )
 begin {
   $start = get-date
-  # TODO: Call Wait-PSFMessage at the end of this script
-  $script:_ScriptName = ''
+
+  $script:_ScriptName = 'ElevateMe'
 
   # ------------------------------
   # Leave this section alone
@@ -44,26 +44,40 @@ begin {
     Set-PSFConfig -Name PSFramework.Message.Style.Prefix -Value $true
     Set-PSFConfig -Name PSFramework.Message.Style.Prefix.Host -Value ">>> "
     Set-PSFConfig -Name PSFramework.Message.Info.Color -Value "Green"
+    Set-PSFConfig -Name PSFramework.Message.Style.FunctionName -Value $true
     $defaultTimeFormat = "yyyy'-'MM'-'dd'T'HH':'mm':'sszzzz"
     Set-PSFConfig -Name PSFramework.Message.Style.TimeFormat -Value $defaultTimeFormat
   }
 
+  function Get-CallerFunctionName() {
+    $callerFrame = Get-PSCallStack | Select-Object -Skip 2 -First 1
+
+    if ($callerFrame -and -not [string]::IsNullOrWhiteSpace($callerFrame.Command)) {
+      return $callerFrame.Command
+    }
+
+    return $script:_ScriptName
+  }
+
   function log() {
-    Write-PSFMessage -Level Host -Message "$args" -Target $env:COMPUTERNAME 
+    $callerFunctionName = Get-CallerFunctionName
+    Write-PSFMessage -Level Host -Message "$args" -Target $env:COMPUTERNAME -FunctionName $callerFunctionName
   }
   
   function log-error() {
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '', Justification='Log error is more accurate')]
     param()
   
-    Write-PSFMessage -Level Error -Message "$args" -Target $env:COMPUTERNAME 
+    $callerFunctionName = Get-CallerFunctionName
+    Write-PSFMessage -Level Error -Message "$args" -Target $env:COMPUTERNAME -FunctionName $callerFunctionName
   }
   
   function log-verbose() {
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '', Justification='Log verbose is more accurate')]
     param()
 
-    Write-PSFMessage -Level Verbose -Message "$args" -Target $env:COMPUTERNAME 
+    $callerFunctionName = Get-CallerFunctionName
+    Write-PSFMessage -Level Verbose -Message "$args" -Target $env:COMPUTERNAME -FunctionName $callerFunctionName
   }
   
   Initialize-Logging
@@ -151,7 +165,7 @@ begin {
                   "$($roleToActivate.RoleDefinitionDisplayName) on $($roleToActivate.ScopeDisplayName) ($($roleToActivate.ScopeId))",
                   "Activate Role from $NotBefore to $roleExpireTime"
                 )) {
-                  New-AzRoleAssignmentScheduleRequest @roleActivateParams -ErrorAction Stop
+                  New-AzRoleAssignmentScheduleRequest @roleActivateParams
               }
             }
           
@@ -167,8 +181,6 @@ begin {
     end {
     }
   }
-
-  log "Starting"
 }
 process {
   if ($subscriptionId) {
@@ -182,6 +194,6 @@ process {
   }
 }
 end {
-  log "Finished" ((get-date) - $start).ToString("hh\h\:mm\m\:ss\s")
+  log "Finished" $script:_ScriptName ((get-date) - $start).ToString("hh\h\:mm\m\:ss\s")
   Wait-PSFMessage
 }
