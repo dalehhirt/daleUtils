@@ -24,7 +24,11 @@ param(
 
   [Parameter(ParameterSetName = 'subscriptions')]
   [Parameter(ParameterSetName = 'subscriptionId')]
-  $Hours = 8,
+  $EndDate = [DateTime]::Now.AddDays(14),
+
+  [Parameter(ParameterSetName = 'subscriptions')]
+  [Parameter(ParameterSetName = 'subscriptionId')]
+  $ExtendDate = [DateTime]::Now.AddYears(1),
 
   [Parameter(ParameterSetName = 'subscriptions')]
   [Parameter(ParameterSetName = 'subscriptionId')]
@@ -112,9 +116,8 @@ begin {
       if ($null -ne $eligibleRoles) {
         $timeBoundEligibleRoles = $eligibleRoles | 
           Sort-Object EndDateTime |
-          where-object {(Get-Date).AddDays(14) -gt $_.EndDateTime} 
-          
-
+          where-object {$EndDate -gt $_.EndDateTime} 
+        
         log "  $(($eligibleRoles | Measure-Object).Count) total eligible role(s) found"
         log "  $(($timeBoundEligibleRoles | Measure-Object).Count) time-bound eligible role(s) found"
         log "  --------------------------"
